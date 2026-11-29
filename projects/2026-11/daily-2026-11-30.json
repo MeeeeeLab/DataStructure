@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "projectId": "daily-2026-11-30",
+  "track": "java",
+  "title": "学生成绩HashMap索引",
+  "goal": "用学号键直接维护成绩的新增/替换、查询、存在检查和删除。",
+  "prerequisites": [
+    "Java泛型",
+    "键值对",
+    "输入校验",
+    "复杂度"
+  ],
+  "filename": "StudentScoreIndex.java",
+  "runCommand": "java -ea StudentScoreIndex.java",
+  "starter": "import java.util.HashMap;\\nimport java.util.Map;\\n\\npublic class StudentScoreIndex {\\n    private final Map<String, Integer> scores = new HashMap<>();\\n    // TODO\\n}\\n",
+  "solution": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class StudentScoreIndex {\n    private final Map<String, Integer> scores = new HashMap<>();\n\n    Integer putScore(String studentId, int score) {\n        String key = normalizeId(studentId);\n        requireScore(score);\n        return scores.put(key, score);\n    }\n\n    Integer getScore(String studentId) {\n        return scores.get(normalizeId(studentId));\n    }\n\n    boolean containsStudent(String studentId) {\n        return scores.containsKey(normalizeId(studentId));\n    }\n\n    Integer removeStudent(String studentId) {\n        return scores.remove(normalizeId(studentId));\n    }\n\n    int size() {\n        return scores.size();\n    }\n\n    private static String normalizeId(String studentId) {\n        if (studentId == null || studentId.isBlank()) {\n            throw new IllegalArgumentException(\"studentId cannot be blank\");\n        }\n        return studentId.trim();\n    }\n\n    private static void requireScore(int score) {\n        if (score < 0 || score > 100) {\n            throw new IllegalArgumentException(\"score must be from 0 to 100\");\n        }\n    }\n\n    static void expect(Class<? extends Throwable> type, Runnable action) {\n        try {\n            action.run();\n        } catch (Throwable error) {\n            if (type.isInstance(error)) return;\n            throw error;\n        }\n        throw new AssertionError(\"expected \" + type.getSimpleName());\n    }\n\n    public static void main(String[] args) {\n        StudentScoreIndex index = new StudentScoreIndex();\n        assert index.size() == 0;\n        assert index.putScore(\" S01 \", 86) == null;\n        assert index.putScore(\"S02\", 0) == null;\n        assert index.size() == 2;\n        assert index.containsStudent(\"S01\");\n        assert index.getScore(\"S01\") == 86;\n        assert index.getScore(\"missing\") == null;\n\n        assert index.putScore(\"S01\", 92) == 86;\n        assert index.size() == 2;\n        assert index.getScore(\"S01\") == 92;\n        assert index.removeStudent(\"S02\") == 0;\n        assert index.removeStudent(\"S02\") == null;\n        assert !index.containsStudent(\"S02\");\n\n        expect(IllegalArgumentException.class, () -> index.putScore(\" \", 70));\n        expect(IllegalArgumentException.class, () -> index.putScore(null, 70));\n        expect(IllegalArgumentException.class, () -> index.putScore(\"S03\", -1));\n        expect(IllegalArgumentException.class, () -> index.putScore(\"S03\", 101));\n        System.out.println(\"hashmap-score-index checks: OK\");\n    }\n}\n",
+  "solutionExplanation": [
+    "Map中的学号键唯一，重复put替换旧成绩而不增加size。",
+    "项目不保存null值，因此get或remove返回null表示键不存在。",
+    "业务层先清理学号并限制成绩范围，避免无效映射进入HashMap。"
+  ],
+  "steps": [
+    {
+      "id": "map-field",
+      "day": "2026-11-30",
+      "title": "建立键值索引",
+      "instruction": "声明Map<String,Integer>并用HashMap实现。",
+      "hint": "变量依赖Map接口。",
+      "knowledge": [
+        "Map",
+        "HashMap"
+      ]
+    },
+    {
+      "id": "put-get",
+      "day": "2026-11-30",
+      "title": "实现新增替换与查询",
+      "instruction": "使用put返回旧值，get返回当前成绩。",
+      "hint": "重复键不增加size。",
+      "knowledge": [
+        "put",
+        "get"
+      ]
+    },
+    {
+      "id": "contains-remove",
+      "day": "2026-11-30",
+      "title": "检查与删除",
+      "instruction": "实现containsKey、remove和size。",
+      "hint": "不要依赖遍历顺序。",
+      "knowledge": [
+        "containsKey",
+        "remove"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "day": "2026-11-30",
+      "title": "运行边界验收",
+      "instruction": "覆盖重复、缺失、空白学号与分数边界。",
+      "hint": "断言put和remove的返回值。",
+      "knowledge": [
+        "测试",
+        "边界"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "label": "新增替换删除",
+      "input": "S01=86->92; S02=0 then remove",
+      "output": "hashmap-score-index checks: OK",
+      "purpose": "验证核心Map操作和唯一键"
+    },
+    {
+      "id": "t2",
+      "label": "缺失与非法输入",
+      "input": "missing/blank/null/-1/101",
+      "output": "hashmap-score-index checks: OK",
+      "purpose": "验证返回值和业务边界"
+    }
+  ],
+  "recall": [
+    {
+      "id": "duplicate",
+      "question": "重复put为何不增加size？",
+      "answer": "Map中的键唯一，新值替换同一键的旧映射。"
+    },
+    {
+      "id": "null",
+      "question": "为什么containsKey比只看get更明确？",
+      "answer": "允许null值时，get返回null无法区分缺失键和null映射。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Java SE 26：HashMap",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/HashMap.html",
+      "attribution": "2026-11-30 实际核对，练习为原创教学内容"
+    },
+    {
+      "title": "Java SE 26：Map",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Map.html",
+      "attribution": "2026-11-30 实际核对，练习为原创教学内容"
+    },
+    {
+      "title": "Java SE 26：Object.hashCode",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Object.html#hashCode()",
+      "attribution": "2026-11-30 实际核对，练习为原创教学内容"
+    }
+  ]
+}
