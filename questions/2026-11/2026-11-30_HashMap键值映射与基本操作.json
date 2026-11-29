@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "topic": "HashMap键值映射与基本操作",
+  "stage": "哈希表",
+  "estimatedMinutes": 30,
+  "notePath": "notes/2026-11/2026-11-30_HashMap键值映射与基本操作.md",
+  "collectedAt": "2026-11-30",
+  "sources": [
+    {
+      "title": "Java SE 26：HashMap",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/HashMap.html",
+      "kind": "Java 官方 API"
+    },
+    {
+      "title": "Java SE 26：Map",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Map.html",
+      "kind": "Java 官方 API"
+    },
+    {
+      "title": "Java SE 26：Object.hashCode",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Object.html#hashCode()",
+      "kind": "Java 官方 API"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1-review-d7",
+      "type": "short",
+      "title": "D+7：递归参数推进",
+      "difficulty": "基础",
+      "prompt": "sumTo(n)为什么必须递归调用sumTo(n-1)，而不能继续调用sumTo(n)？",
+      "answer": "n-1让问题逐步接近终止条件，继续调用n会使问题不缩小而无法终止",
+      "explanation": "递归必须有可达终止条件，且每层都向它推进。",
+      "hint": "复习2026-11-23。",
+      "sourceIndex": 0,
+      "attribution": "依据 2026-11-30 实际阅读的官方/课程资料原创，非官方原题",
+      "reviewOf": "2026-11-23",
+      "reviewOffset": 7
+    },
+    {
+      "id": "q2-review-d30",
+      "type": "short",
+      "title": "D+30：单链表查找成本",
+      "difficulty": "基础",
+      "prompt": "只有head的单链表查找一个不存在的学号，最坏时间复杂度是什么？",
+      "answer": "O(n)",
+      "explanation": "必须从head访问到null，检查全部n个节点。",
+      "hint": "复习2026-10-31。",
+      "sourceIndex": 1,
+      "attribution": "依据 2026-11-30 实际阅读的官方/课程资料原创，非官方原题",
+      "reviewOf": "2026-10-31",
+      "reviewOffset": 30
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "title": "重复键put",
+      "difficulty": "基础",
+      "prompt": "HashMap已有S01->86，再执行put(\"S01\",92)后会怎样？",
+      "answer": 2,
+      "explanation": "同一键的旧值被92替换，put返回86，size不增加。",
+      "hint": "Map不能有重复键。",
+      "sourceIndex": 0,
+      "attribution": "依据 2026-11-30 实际阅读的官方资料原创，非官方原题",
+      "options": [
+        "同时保存86和92",
+        "抛出重复键异常",
+        "替换为92并返回86",
+        "删除S01"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "title": "区分缺失键",
+      "difficulty": "基础",
+      "prompt": "当Map允许null值时，除了get还应使用什么方法确认键是否存在？",
+      "answer": "containsKey",
+      "explanation": "get返回null可能表示缺失，也可能表示映射值本身为null。",
+      "hint": "方法名直接询问是否含键。",
+      "sourceIndex": 1,
+      "attribution": "依据 2026-11-30 实际阅读的官方资料原创，非官方原题"
+    },
+    {
+      "id": "q5",
+      "type": "code",
+      "title": "学生成绩HashMap索引",
+      "difficulty": "综合",
+      "prompt": "用Java HashMap实现学号到成绩的新增/替换、查询、存在检查和删除；覆盖重复键、缺失键、空白学号和分数边界。",
+      "answer": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class StudentScoreIndex {\n    private final Map<String, Integer> scores = new HashMap<>();\n\n    Integer putScore(String studentId, int score) {\n        String key = normalizeId(studentId);\n        requireScore(score);\n        return scores.put(key, score);\n    }\n\n    Integer getScore(String studentId) {\n        return scores.get(normalizeId(studentId));\n    }\n\n    boolean containsStudent(String studentId) {\n        return scores.containsKey(normalizeId(studentId));\n    }\n\n    Integer removeStudent(String studentId) {\n        return scores.remove(normalizeId(studentId));\n    }\n\n    int size() {\n        return scores.size();\n    }\n\n    private static String normalizeId(String studentId) {\n        if (studentId == null || studentId.isBlank()) {\n            throw new IllegalArgumentException(\"studentId cannot be blank\");\n        }\n        return studentId.trim();\n    }\n\n    private static void requireScore(int score) {\n        if (score < 0 || score > 100) {\n            throw new IllegalArgumentException(\"score must be from 0 to 100\");\n        }\n    }\n\n    static void expect(Class<? extends Throwable> type, Runnable action) {\n        try {\n            action.run();\n        } catch (Throwable error) {\n            if (type.isInstance(error)) return;\n            throw error;\n        }\n        throw new AssertionError(\"expected \" + type.getSimpleName());\n    }\n\n    public static void main(String[] args) {\n        StudentScoreIndex index = new StudentScoreIndex();\n        assert index.size() == 0;\n        assert index.putScore(\" S01 \", 86) == null;\n        assert index.putScore(\"S02\", 0) == null;\n        assert index.size() == 2;\n        assert index.containsStudent(\"S01\");\n        assert index.getScore(\"S01\") == 86;\n        assert index.getScore(\"missing\") == null;\n\n        assert index.putScore(\"S01\", 92) == 86;\n        assert index.size() == 2;\n        assert index.getScore(\"S01\") == 92;\n        assert index.removeStudent(\"S02\") == 0;\n        assert index.removeStudent(\"S02\") == null;\n        assert !index.containsStudent(\"S02\");\n\n        expect(IllegalArgumentException.class, () -> index.putScore(\" \", 70));\n        expect(IllegalArgumentException.class, () -> index.putScore(null, 70));\n        expect(IllegalArgumentException.class, () -> index.putScore(\"S03\", -1));\n        expect(IllegalArgumentException.class, () -> index.putScore(\"S03\", 101));\n        System.out.println(\"hashmap-score-index checks: OK\");\n    }\n}\n",
+      "explanation": "学号作为唯一键直接定位成绩；put返回旧值，remove返回被删值，缺失时返回null。",
+      "hint": "先trim并校验学号，再操作Map。",
+      "sourceIndex": 0,
+      "attribution": "依据 2026-11-30 实际阅读的官方资料原创，非官方原题",
+      "language": "java",
+      "starter": "import java.util.HashMap;\\nimport java.util.Map;\\n\\npublic class StudentScoreIndex {\\n    private final Map<String, Integer> scores = new HashMap<>();\\n    // TODO: put/get/contains/remove/size\\n}\\n",
+      "tests": [
+        {
+          "input": "new S01/S02; replace S01; remove S02",
+          "output": "hashmap-score-index checks: OK"
+        },
+        {
+          "input": "missing/blank/null id; score -1/101",
+          "output": "hashmap-score-index checks: OK"
+        }
+      ]
+    }
+  ],
+  "language": "Java",
+  "mode": "lesson",
+  "reviews": [
+    {
+      "sourceDate": "2026-11-23",
+      "offset": 7,
+      "topic": "递归终止条件与调用过程"
+    },
+    {
+      "sourceDate": "2026-10-31",
+      "offset": 30,
+      "topic": "周末项目三单链表学生名单管理器"
+    }
+  ]
+}
