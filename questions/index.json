@@ -288,6 +288,12 @@
       "topic": "周末项目七递归文本工具",
       "path": "questions/2026-11/2026-11-28_周末项目七递归文本工具.json",
       "count": 5
+    },
+    {
+      "date": "2026-11-30",
+      "topic": "HashMap键值映射与基本操作",
+      "path": "questions/2026-11/2026-11-30_HashMap键值映射与基本操作.json",
+      "count": 5
     }
   ]
 }
