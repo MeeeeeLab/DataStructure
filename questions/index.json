@@ -294,6 +294,12 @@
       "topic": "HashMap键值映射与基本操作",
       "path": "questions/2026-11/2026-11-30_HashMap键值映射与基本操作.json",
       "count": 5
+    },
+    {
+      "date": "2026-12-01",
+      "topic": "HashMap频次统计与getOrDefault",
+      "path": "questions/2026-12/2026-12-01_HashMap频次统计与getOrDefault.json",
+      "count": 5
     }
   ]
 }
