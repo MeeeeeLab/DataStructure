@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "topic": "HashMap频次统计与getOrDefault",
+  "stage": "哈希表",
+  "estimatedMinutes": 30,
+  "notePath": "notes/2026-12/2026-12-01_HashMap频次统计与getOrDefault.md",
+  "collectedAt": "2026-12-01",
+  "mode": "lesson",
+  "reviews": [
+    {
+      "sourceDate": "2026-11-30",
+      "offset": 1,
+      "topic": "HashMap键值映射与基本操作"
+    },
+    {
+      "sourceDate": "2026-11-24",
+      "offset": 7,
+      "topic": "递归阶乘与调用栈"
+    },
+    {
+      "sourceDate": "2026-11-01",
+      "offset": 30,
+      "topic": "单链表章节验收"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Java Map API — getOrDefault",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Map.html#getOrDefault(java.lang.Object,V)",
+      "kind": "official documentation"
+    },
+    {
+      "title": "Oracle Java Tutorials — The Map Interface",
+      "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html",
+      "kind": "official tutorial"
+    },
+    {
+      "title": "课程笔记：递归阶乘与调用栈",
+      "url": "https://github.com/MeeeeeLab/DataStructure/blob/main/notes/2026-11/2026-11-24_%E9%80%92%E5%BD%92%E9%98%B6%E4%B9%98%E4%B8%8E%E8%B0%83%E7%94%A8%E6%A0%88.md",
+      "kind": "course material"
+    },
+    {
+      "title": "课程笔记：单链表章节验收",
+      "url": "https://github.com/MeeeeeLab/DataStructure/blob/main/notes/2026-11/2026-11-01_%E5%91%A8%E6%9C%AB%E9%A1%B9%E7%9B%AE%E4%B8%89%E5%8D%95%E9%93%BE%E8%A1%A8%E7%AB%A0%E8%8A%82%E9%AA%8C%E6%94%B6.md",
+      "kind": "course material"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1-review-d1",
+      "type": "mcq",
+      "title": "D+1：重复键put",
+      "difficulty": "复习",
+      "prompt": "HashMap 已有映射 id1 → 80，再执行 put(\"id1\", 90) 后，size 和 id1 对应值是什么？",
+      "answer": 1,
+      "explanation": "Map 的键唯一；重复 put 替换旧值，不增加键数量。",
+      "hint": "回忆 put 的返回与替换语义。",
+      "sourceIndex": 0,
+      "attribution": "基于 2026-11-30 内容的 D+1 主动回忆。",
+      "reviewOf": "2026-11-30",
+      "reviewOffset": 1,
+      "options": [
+        "size增加1，值为90",
+        "size不变，值为90",
+        "size不变，值为80",
+        "抛出异常"
+      ]
+    },
+    {
+      "id": "q2-review-d7",
+      "type": "short",
+      "title": "D+7：递归推进",
+      "difficulty": "复习",
+      "prompt": "只写出能保证 factorial(n) 向终止条件 n == 0 推进的递归参数表达式。",
+      "answer": "n - 1",
+      "explanation": "每层把 n 减 1，非负整数最终可到达 0。",
+      "hint": "参数必须更靠近 0。",
+      "sourceIndex": 2,
+      "attribution": "基于 2026-11-24 内容的 D+7 主动回忆。",
+      "reviewOf": "2026-11-24",
+      "reviewOffset": 7
+    },
+    {
+      "id": "q3-review-d30",
+      "type": "mcq",
+      "title": "D+30：单链表查找",
+      "difficulty": "复习",
+      "prompt": "在只有 head 引用、未建立额外索引的单链表中，查找一个可能位于末尾的值，最坏时间复杂度是多少？",
+      "answer": 2,
+      "explanation": "必须从 head 顺序沿 next 查找，最坏访问全部 n 个节点。",
+      "hint": "链表不能像数组一样按下标随机访问。",
+      "sourceIndex": 3,
+      "attribution": "基于 2026-11-01 内容的 D+30 主动回忆。",
+      "reviewOf": "2026-11-01",
+      "reviewOffset": 30,
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "title": "getOrDefault累加",
+      "difficulty": "基础",
+      "prompt": "写出下面代码的输出：\n\nMap<String, Integer> m = new HashMap<>();\nm.put(\"java\", m.getOrDefault(\"java\", 0) + 1);\nm.put(\"java\", m.getOrDefault(\"java\", 0) + 1);\nSystem.out.println(m.get(\"java\"));",
+      "answer": "2",
+      "explanation": "第一次默认值为0，存入1；第二次读到1，再存入2。",
+      "hint": "逐行追踪 java 对应的值。",
+      "sourceIndex": 0,
+      "attribution": "依据 Map.getOrDefault 官方语义原创变式。"
+    },
+    {
+      "id": "q5",
+      "type": "code",
+      "title": "单词频次统计",
+      "difficulty": "进阶",
+      "prompt": "实现 countWords(String[] words)，忽略 null 和空白元素，统一转小写，并用 HashMap 统计次数。",
+      "answer": "public static Map<String, Integer> countWords(String[] words) {\n    if (words == null) {\n        throw new IllegalArgumentException(\"words must not be null\");\n    }\n    Map<String, Integer> counts = new HashMap<>();\n    for (String word : words) {\n        if (word == null || word.isBlank()) {\n            continue;\n        }\n        String key = word.toLowerCase();\n        counts.put(key, counts.getOrDefault(key, 0) + 1);\n    }\n    return counts;\n}",
+      "explanation": "每个有效单词做一次平均 O(1) 的读取与更新；总时间平均 O(n)，空间 O(k)。",
+      "hint": "先规范化 key，再使用 getOrDefault(key, 0) + 1。",
+      "sourceIndex": 1,
+      "attribution": "依据 Oracle 频次表示例改编，加入边界校验。",
+      "language": "java",
+      "starter": "public static Map<String, Integer> countWords(String[] words) {\n    // 在这里实现\n    return null;\n}",
+      "tests": [
+        {
+          "input": "[\"Java\", \"map\", \"JAVA\"]",
+          "output": "java=2, map=1"
+        },
+        {
+          "input": "[]",
+          "output": "empty map"
+        },
+        {
+          "input": "[\"\", null, \"Solo\"]",
+          "output": "solo=1"
+        }
+      ]
+    }
+  ]
+}
