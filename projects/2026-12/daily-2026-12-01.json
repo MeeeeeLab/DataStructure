@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "projectId": "daily-2026-12-01",
+  "track": "java",
+  "title": "单词频次HashMap计数器",
+  "goal": "使用 HashMap 与 getOrDefault 完成小规模单词频次统计，并验证空输入、大小写与无序输出边界。",
+  "prerequisites": [
+    "HashMap基本操作",
+    "数组遍历",
+    "字符串基本方法"
+  ],
+  "filename": "WordFrequencyCounter.java",
+  "runCommand": "java -ea WordFrequencyCounter.java",
+  "starter": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class WordFrequencyCounter {\n    public static Map<String, Integer> countWords(String[] words) {\n        // TODO\n        return null;\n    }\n}",
+  "solution": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class WordFrequencyCounter {\n    public static Map<String, Integer> countWords(String[] words) {\n        if (words == null) throw new IllegalArgumentException(\"words must not be null\");\n        Map<String, Integer> counts = new HashMap<>();\n        for (String word : words) {\n            if (word == null || word.isBlank()) continue;\n            String key = word.toLowerCase();\n            counts.put(key, counts.getOrDefault(key, 0) + 1);\n        }\n        return counts;\n    }\n\n    public static void main(String[] args) {\n        Map<String, Integer> counts = countWords(new String[] {\"Java\", \"map\", \"JAVA\"});\n        System.out.println(counts.get(\"java\"));\n        System.out.println(counts.get(\"map\"));\n    }\n}",
+  "solutionExplanation": [
+    "getOrDefault 在键缺失时提供 0，避免首次计数的 null 问题。",
+    "统一小写后再作为键，避免同一单词被拆成多个键。",
+    "测试按键读取次数，不依赖 HashMap 的遍历顺序。"
+  ],
+  "steps": [
+    {
+      "id": "java1201_step1",
+      "day": "2026-12-01",
+      "title": "定义频次映射",
+      "instruction": "创建 Map<String, Integer> 并选择 HashMap 实现。",
+      "hint": "接口类型写在左侧。",
+      "knowledge": [
+        "Map",
+        "HashMap"
+      ]
+    },
+    {
+      "id": "java1201_step2",
+      "day": "2026-12-01",
+      "title": "清洗单词",
+      "instruction": "跳过 null 与空白元素，并统一小写。",
+      "hint": "先判断 null，再调用 isBlank。",
+      "knowledge": [
+        "字符串边界",
+        "短路求值"
+      ]
+    },
+    {
+      "id": "java1201_step3",
+      "day": "2026-12-01",
+      "title": "累加次数",
+      "instruction": "用 getOrDefault 完成新增或加一。",
+      "hint": "默认次数为0。",
+      "knowledge": [
+        "getOrDefault",
+        "put"
+      ]
+    },
+    {
+      "id": "java1201_step4",
+      "day": "2026-12-01",
+      "title": "独立断言",
+      "instruction": "按键断言正常、空数组和大小写结果。",
+      "hint": "不要断言 HashMap 的打印顺序。",
+      "knowledge": [
+        "边界测试",
+        "无序性"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "java1201_test_normal",
+      "label": "重复与大小写",
+      "input": "Java, map, JAVA, hash",
+      "output": "java=2\nmap=1\nhash=1",
+      "purpose": "确认规范化与累加。"
+    },
+    {
+      "id": "java1201_test_empty",
+      "label": "空数组",
+      "input": "new String[0]",
+      "output": "empty map",
+      "purpose": "确认空输入返回空映射。"
+    },
+    {
+      "id": "java1201_test_blanks",
+      "label": "空白与null元素",
+      "input": "\"\", \"   \", null, \"Solo\"",
+      "output": "solo=1",
+      "purpose": "确认无效元素被安全跳过。"
+    }
+  ],
+  "recall": [
+    {
+      "id": "java1201_recall1",
+      "question": "为什么不能直接写 counts.get(key) + 1？",
+      "answer": "键首次出现时 get 返回 null，自动拆箱会失败。"
+    },
+    {
+      "id": "java1201_recall2",
+      "question": "频次表的额外空间与什么有关？",
+      "answer": "与不同键的数量 k 有关，为 O(k)。"
+    },
+    {
+      "id": "java1201_recall3",
+      "question": "为什么测试不能依赖 HashMap 的打印顺序？",
+      "answer": "HashMap 不保证遍历顺序。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Java Map API — getOrDefault",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Map.html#getOrDefault(java.lang.Object,V)",
+      "attribution": "方法语义依据官方 API。"
+    },
+    {
+      "title": "Oracle Java Tutorials — The Map Interface",
+      "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html",
+      "attribution": "频次表模式依据官方教程改编。"
+    }
+  ]
+}
