@@ -300,6 +300,12 @@
       "topic": "HashMap频次统计与getOrDefault",
       "path": "questions/2026-12/2026-12-01_HashMap频次统计与getOrDefault.json",
       "count": 5
+    },
+    {
+      "date": "2026-12-03",
+      "topic": "HashSet去重与成员判断",
+      "path": "questions/2026-12/2026-12-03_HashSet去重与成员判断.json",
+      "count": 5
     }
   ]
 }
