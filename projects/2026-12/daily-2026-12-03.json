@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "projectId": "daily-2026-12-03",
+  "track": "java",
+  "title": "唯一学号HashSet检查器",
+  "goal": "用 HashSet 去重并判断学号是否存在，验证重复、空白、大小写与空输入。",
+  "prerequisites": [
+    "HashMap基本直觉",
+    "数组遍历",
+    "字符串方法"
+  ],
+  "filename": "UniqueStudentIds.java",
+  "runCommand": "java -ea UniqueStudentIds.java",
+  "starter": "import java.util.HashSet;\nimport java.util.Set;\n\npublic class UniqueStudentIds {\n    public static Set<String> uniqueIds(String[] ids) {\n        // TODO\n        return null;\n    }\n}",
+  "solution": "import java.util.HashSet;\nimport java.util.Set;\n\npublic class UniqueStudentIds {\n    public static Set<String> uniqueIds(String[] ids) {\n        if (ids == null) throw new IllegalArgumentException(\"ids must not be null\");\n        Set<String> unique = new HashSet<>();\n        for (String id : ids) {\n            if (id == null || id.isBlank()) continue;\n            unique.add(id.trim().toLowerCase());\n        }\n        return unique;\n    }\n\n    public static boolean hasId(Set<String> ids, String query) {\n        if (ids == null || query == null || query.isBlank()) return false;\n        return ids.contains(query.trim().toLowerCase());\n    }\n}",
+  "solutionExplanation": [
+    "HashSet 自动拒绝重复元素。",
+    "加入和查询使用相同的规范化规则。",
+    "测试用 size 和 contains，不依赖遍历顺序。"
+  ],
+  "steps": [
+    {
+      "id": "java1203_step1",
+      "day": "2026-12-03",
+      "title": "创建唯一集合",
+      "instruction": "使用 Set 接口与 HashSet 实现。",
+      "hint": "左侧写 Set<String>。",
+      "knowledge": [
+        "Set",
+        "HashSet"
+      ]
+    },
+    {
+      "id": "java1203_step2",
+      "day": "2026-12-03",
+      "title": "规范化输入",
+      "instruction": "跳过 null/空白并统一小写。",
+      "hint": "先判 null 再调用方法。",
+      "knowledge": [
+        "短路求值",
+        "字符串边界"
+      ]
+    },
+    {
+      "id": "java1203_step3",
+      "day": "2026-12-03",
+      "title": "去重与查询",
+      "instruction": "用 add 去重，用 contains 判断成员。",
+      "hint": "查询也要 trim 与小写。",
+      "knowledge": [
+        "add",
+        "contains"
+      ]
+    },
+    {
+      "id": "java1203_step4",
+      "day": "2026-12-03",
+      "title": "验证边界",
+      "instruction": "测试重复、空数组、无效元素与 null 数组。",
+      "hint": "不要比较打印顺序。",
+      "knowledge": [
+        "边界测试",
+        "异常"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "java1203_test_normal",
+      "label": "重复与大小写",
+      "input": "S01, s02, ' S01 ', S03",
+      "output": "size=3\ncontains s01=true\ncontains s02=true",
+      "purpose": "确认规范化、去重和查询。"
+    },
+    {
+      "id": "java1203_test_empty",
+      "label": "空数组",
+      "input": "new String[0]",
+      "output": "empty set",
+      "purpose": "确认空输入返回空集合。"
+    },
+    {
+      "id": "java1203_test_invalid",
+      "label": "null数组",
+      "input": "null",
+      "output": "IllegalArgumentException: ids must not be null",
+      "purpose": "确认非法整体输入被拒绝。"
+    }
+  ],
+  "recall": [
+    {
+      "id": "java1203_recall1",
+      "question": "重复 add 返回什么？",
+      "answer": "返回 false，集合不变。"
+    },
+    {
+      "id": "java1203_recall2",
+      "question": "为什么不能依赖 HashSet 遍历顺序？",
+      "answer": "HashSet 不保证迭代顺序。"
+    },
+    {
+      "id": "java1203_recall3",
+      "question": "去重 n 个输入的平均复杂度是什么？",
+      "answer": "平均时间 O(n)，保存 k 个不同元素需 O(k) 空间。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Java HashSet API",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/HashSet.html",
+      "attribution": "操作语义与复杂度依据官方 API。"
+    },
+    {
+      "title": "Oracle Java Tutorials — The Set Interface",
+      "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/set.html",
+      "attribution": "Set 去重语义依据官方教程；练习为原创。"
+    }
+  ]
+}
