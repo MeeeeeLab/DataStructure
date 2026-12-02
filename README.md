@@ -18,7 +18,9 @@
 
 10 月 9–13 日已经发布的项目资料与个人进度全部保留。从 10 月 17 日起，数据结构工作日不额外叠加大型项目；周末两天继续同一个 Java 项目。项目目标、起始代码、自测与参考实现会放入当日笔记和练习，仍使用原数据结构网站完成。
 
-今日工作日小练习：[单词频次 HashMap 计数器](projects/2026-12/daily-2026-12-01.md)（25–35 分钟；频次统计与边界）。
+今日工作日小练习：[唯一学号 HashSet 检查器](projects/2026-12/daily-2026-12-03.md)（25–35 分钟；去重、成员判断与边界）。
+
+上一工作日小练习：[单词频次 HashMap 计数器](projects/2026-12/daily-2026-12-01.md)（历史资料与项目 ID 保留）。
 
 上一工作日小练习：[学生成绩HashMap索引](projects/2026-11/daily-2026-11-30.md)（历史资料与项目 ID 保留）。
 
@@ -101,6 +103,7 @@
 | 2026-11-28 | [周末项目七：递归文本工具](notes/2026-11/2026-11-28_周末项目七递归文本工具.md) | [打开每日练习](https://python-daily-lab.sillywood.chatgpt.site/?course=data-structures) · [题目数据](questions/2026-11/2026-11-28_周末项目七递归文本工具.json) |
 | 2026-11-30 | [HashMap键值映射与基本操作](notes/2026-11/2026-11-30_HashMap键值映射与基本操作.md) | [打开每日练习](https://python-daily-lab.sillywood.chatgpt.site/?course=data-structures) · [题目数据](questions/2026-11/2026-11-30_HashMap键值映射与基本操作.json) |
 | 2026-12-01 | [HashMap 频次统计与 getOrDefault](notes/2026-12/2026-12-01_HashMap频次统计与getOrDefault.md) | [打开每日练习](https://python-daily-lab.sillywood.chatgpt.site/?course=data-structures) · [题目数据](questions/2026-12/2026-12-01_HashMap频次统计与getOrDefault.json) |
+| 2026-12-03 | [HashSet 去重与成员判断](notes/2026-12/2026-12-03_HashSet去重与成员判断.md) | [打开每日练习](https://python-daily-lab.sillywood.chatgpt.site/?course=data-structures) · [题目数据](questions/2026-12/2026-12-03_HashSet去重与成员判断.json) |
 <!-- DAILY_NOTES_END -->
 
 点击上面的笔记标题即可阅读，或进入 `notes → YYYY-MM → 日期_知识点名.md`。`.md` 是阅读笔记；`questions` 里的 `.json` 是网站读取的数据。
